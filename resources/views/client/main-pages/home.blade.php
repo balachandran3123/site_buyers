@@ -1,5 +1,4 @@
- @extends('/client/layout') 
-
+@extends('/client/layout') 
 @section('content')
     <!-- Hero Section -->
     @include('.client/slider/slider');
@@ -11,6 +10,9 @@
     <!-- Featured Products -->
     {{-- @include('.livewire/feature-product'); --}}
     @livewire('feature-product')
+    <div class="mx-auto">
+         @livewire('slider-product')
+    </div>
 
     <!-- Newsletter -->
     @include('.client/subscription/subscrip');
