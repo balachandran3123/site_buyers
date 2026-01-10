@@ -1,25 +1,60 @@
-<div>
-    {{-- Success is as dangerous as failure. --}}
-     <section class="bg-gray-100 py-16">
-     <div class="max-w-7xl mx-auto px-4">
-         <h2 class="text-2xl font-bold mb-8">Featured Products</h2>
-         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-             @foreach ($products as $product)
-                 <div class="bg-white rounded-2xl shadow hover:shadow-lg overflow-hidden">
-                     <img src="{{('card-imgs/ovan.png')}}" class="w-full h-48 object-cover" alt="Product">
-                     <div class="p-4">
-                         <h3 class="font-semibold mb-1">{{$product->name}}</h3>
-                         <p class="text-sm text-gray-500 mb-2">{{$product->description}}</p>
-                         <div class="flex items-center justify-between">
-                             <span class="font-bold text-indigo-600">₹ {{ $product->sale_price }}</span>
-                             <a href="{{ route('details') }}"><button id="view"
-                                 class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700">View</button></a>
-                         </div>
-                     </div>
-                 </div>
-             @endforeach
-         </div>
-     </div>
- </section>
+<div class="max-w-7xl mx-auto p-6">
+    <h4>Feature Productss</h4>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
 
+        @foreach($products as $product)
+                <div class="max-w-xs bg-white rounded-2xl shadow-lg overflow-hidden group relative">
+
+            <!-- OFFER BADGE -->
+            <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">
+                25% OFF
+            </span>
+
+            <!-- IMAGE -->
+            <div class="relative overflow-hidden">
+                <img src="https://via.placeholder.com/300x250"
+                    class="w-full h-56 object-cover group-hover:scale-110 transition duration-300">
+
+                <!-- ADD TO CART ICON -->
+                <button
+                    class="absolute top-3 right-3 bg-white p-2 rounded-full shadow hover:bg-black hover:text-white transition">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </button>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="p-4">
+
+                <!-- TITLE -->
+                <h3 class="text-gray-800 font-semibold text-sm mb-1">
+                    Wireless Headphones
+                </h3>
+
+                <!-- RATINGS -->
+                <div class="flex items-center text-yellow-400 text-sm mb-2">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star text-gray-300"></i>
+                    <span class="text-gray-500 text-xs ml-2">(4.0)</span>
+                </div>
+
+                <!-- PRICE -->
+                <div class="flex items-center gap-2">
+                    <span class="text-lg font-bold text-green-600">₹1,499</span>
+                    <span class="text-sm text-gray-400 line-through">₹1,999</span>
+                </div>
+
+                <!-- BUTTON -->
+                <button
+                    class="mt-4 w-full bg-black text-white py-2 rounded-lg text-sm font-semibold hover:bg-orange-600 transition">
+                    Buy Now
+                </button>
+
+            </div>
+        </div>
+        @endforeach
+
+    </div>
 </div>
